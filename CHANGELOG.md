@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Privacy policy (`PRIVACY.md`); winget manifests on schema 1.28.0 with `PrivacyUrl`.
+
 ## 0.4.0
 
 - Home tab: the dashboard is a fixed first tab that cannot close or move; scans from it open new tabs, `+` and Ctrl+N go to it.
