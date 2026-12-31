@@ -144,6 +144,7 @@ Changes apply with Apply. `schedule_set` writes the task first and stores the se
 - Elevated sets `RunLevel` HighestAvailable so the run can use the MFT. Registering such a task needs an elevated `schtasks`: when the app
   is not elevated it runs `schtasks.exe` through `ShellExecuteExW` with `runas` (one UAC prompt) and waits for its exit code. Replacing or
   deleting an elevated task from a normal process falls back to the same.
+- Uninstalling runs `diskmap.exe --task remove`, installing `--task restore`, which registers a missing task again when the settings have the schedule on (the installer can run the old uninstaller during an upgrade). Silent and passive runs add `--quiet`: no UAC prompt, so an elevated task is then left as it is.
 - Off deletes the task (`/Delete /F`). `schedule_get` reports whether `/Query /TN diskmap\Snapshot` finds it.
 
 ## Commands

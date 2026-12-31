@@ -81,6 +81,8 @@ Local installer builds use `cargo tauri build --bundles nsis --no-sign`, or set 
 
 Package `PaulCharp.Diskmap` (nullsoft installer, user scope, x64), so users can run `winget install PaulCharp.Diskmap`. Templates live in `winget/manifests/` (schema 1.28.0): version, installer and the `en-US` default locale, with `${VERSION}`, `${TAG}`, `${DATE}` and `${SHA256}` placeholders. Silent install uses the nullsoft defaults (`/S`).
 
+Silent uninstall that also deletes settings and data: `uninstall.exe /S /DELETEAPPDATA` (Tauri CLI 2.13 or newer).
+
 `PrivacyUrl` points to `PRIVACY.md` on `main` (winget policy 1.5.1). Keep that path, and update the file when storage, retention, scheduling or network behaviour changes.
 
 The `winget` job of the Release workflow runs after the release is published:

@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 2026-12-31. Applies to Diskmap 0.2.0 and later, installed and portable.
+Last updated: 2026-12-31. Applies to Diskmap 0.2.0 and later, installed and portable. Where versions differ, the text says so.
 
 Diskmap is a local desktop app. It has no account, telemetry, analytics, crash reporting or ads. The maintainer receives no scan data: file names, paths, sizes, snapshots, reports and logs are never uploaded.
 
@@ -10,7 +10,7 @@ A scan reads file and folder names, sizes, timestamps and attributes below the f
 
 ## What it stores
 
-Everything stays on your computer, unencrypted.
+Everything stays on your computer, unencrypted. In versions after 0.4.0, Settings, Data shows both paths and the size of each kind of data, opens the files in Explorer, and deletes or resets them one kind at a time or all at once.
 
 | Build | Settings | Data |
 | --- | --- | --- |
@@ -19,11 +19,11 @@ Everything stays on your computer, unencrypted.
 
 | Item | Contents | Default retention | Control |
 | --- | --- | --- | --- |
-| Settings (`diskmap.toml`) | Preferences, file classes, saved filters, pinned folders, scheduled folders, recent scans (path, size, time) | Until changed; the 8 most recent scans | Settings, or edit or delete the file |
-| Snapshots (`snapshots\`) | Paths, sizes, timestamps and attributes of every scanned file and folder | Saved after each full scan; the newest 5 automatic ones per scanned root; those marked Keep or saved by hand until deleted | Settings, Scan: Auto snapshot, Keep snapshots. Settings, Snapshots: Delete, Delete unkept |
-| Timeline (`timeline\`) | Paths, sizes and file counts of the main folders | Written after each full scan; one point per day for 90 days, one per week up to a year, then one per month without end | Delete the folder |
-| Reports (`reports.jsonl`) | Scheduled runs: root, total size, folders that changed most | Until deleted | Delete the file |
-| Log (`diskmap.log`, `diskmap.log.1`) | Scans, updates and errors; can contain paths | About 1 MB per file, 2 files | Delete the files; Clear in the Output panel empties the panel only |
+| Settings (`diskmap.toml`) | Preferences, file classes, saved filters, pinned folders, scheduled folders, recent scans (path, size, time) | Until changed; the 8 most recent scans | Settings, Data: Reset (after 0.4.0), or edit or delete the file |
+| Snapshots (`snapshots\`) | Paths, sizes, timestamps and attributes of every scanned file and folder | Saved after each full scan; the newest 5 automatic ones per scanned root; those marked Keep or saved by hand until deleted | Settings, Scan: Auto snapshot, Keep snapshots. Settings, Snapshots: Delete, Delete unkept. Settings, Data: Delete (after 0.4.0) |
+| Timeline (`timeline\`) | Paths, sizes and file counts of the main folders | Written after each full scan; one point per day for 90 days, one per week up to a year, then one per month without end | Settings, Data: Delete (after 0.4.0), or delete the folder |
+| Reports (`reports.jsonl`) | Scheduled runs: root, total size, folders that changed most | Until deleted | Settings, Data: Delete (after 0.4.0), or delete the file |
+| Log (`diskmap.log`, `diskmap.log.1`) | Scans, updates and errors; can contain paths | About 1 MB per file, 2 files | Settings, Data: Delete (after 0.4.0), or delete the files; Clear in the Output panel empties the panel only |
 
 - Colour tags are kept in memory and are gone when the tab or the app closes.
 - Exports (CSV, JSON) are written only when you ask, where you choose.
@@ -32,9 +32,10 @@ Everything stays on your computer, unencrypted.
 
 ### Deleting everything
 
-- Installed: uninstall from Windows Settings, Apps, and tick "Delete the application data". Without it, settings and data are kept.
-- Portable: delete the exe, `diskmap.toml`, `data\` and `%LOCALAPPDATA%\dev.diskmap.app\`.
-- Turn off Settings, Schedule before removing the app: the uninstaller does not delete the scheduled task.
+- In the app (after 0.4.0): Settings, Data, Reset all deletes snapshots, timeline, reports and log, returns the settings to their defaults and deletes the scheduled task. The app writes new files as you go on using it.
+- Installed: uninstall from Windows Settings, Apps, and tick "Delete the application data". This deletes settings, data and the WebView2 cache. Without it they are kept.
+- Portable: turn off Settings, Schedule, then delete the exe, `diskmap.toml`, `data\` and `%LOCALAPPDATA%\dev.diskmap.app\`.
+- Scheduled task: after 0.4.0 the uninstaller deletes it, with or without the box ticked. An Elevated task needs an administrator prompt, so a silent uninstall, or a declined prompt, leaves it. Up to 0.4.0 the uninstaller never deletes it: turn off Settings, Schedule first. A task left behind is `diskmap\Snapshot` in Task Scheduler and does nothing once the app is gone.
 
 ## Administrator rights and MFT scans
 
@@ -44,7 +45,7 @@ With administrator rights it can read the NTFS master file table (MFT) directly.
 
 ## Scheduled scans
 
-Off by default. Settings, Schedule creates the Windows Task Scheduler task `diskmap\Snapshot`, which scans the folders you chose daily or weekly, writes a timeline point, a report and log lines, and shows a local notification that can contain a folder path. Turning the schedule off deletes the task. Scheduled runs do not use the network, unless a folder you chose is on a network drive.
+Off by default. Settings, Schedule creates the Windows Task Scheduler task `diskmap\Snapshot`, which scans the folders you chose daily or weekly, writes a timeline point, a report and log lines, and shows a local notification that can contain a folder path. Turning the schedule off, resetting the settings or uninstalling (both after 0.4.0) deletes the task. Installing again with kept settings that have the schedule on restores it. Scheduled runs do not use the network, unless a folder you chose is on a network drive.
 
 ## Network
 
