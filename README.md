@@ -139,6 +139,10 @@ The front end in `crates/desktop/ui` is plain HTML, CSS and ES modules; there is
 
 Work happens on `develop` and `feature/*` branches; `main` holds releases. See [docs/branching.md](docs/branching.md); release assets, updater keys and winget in [docs/distribution.md](docs/distribution.md). Planned work: [docs/roadmap.md](docs/roadmap.md).
 
+## Privacy
+
+Scan data stays on your computer; there is no telemetry. See [PRIVACY.md](PRIVACY.md).
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
