@@ -156,6 +156,14 @@ impl Log {
     pub fn clear(&self) {
         self.lock().clear();
     }
+
+    /// Forgets the entries held and runs `delete` on the files while no entry can be written.
+    pub fn reset(&self, delete: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
+        let mut ring = self.lock();
+        delete()?;
+        ring.clear();
+        Ok(())
+    }
 }
 
 #[cfg(test)]

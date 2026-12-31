@@ -61,6 +61,9 @@ export const api = {
   revealSnapshot: (path = null) => invoke('reveal_snapshot', { path }),
   compare: (tab, path) => invoke('compare', { tab, path }),
   explorerMenu: () => invoke('explorer_menu_get'),
+  storage: () => invoke('storage'),
+  storageOpen: (kind = null) => invoke('storage_open', { kind }),
+  storageReset: (kind = null) => invoke('storage_reset', { kind }),
   setExplorerMenu: (on) => invoke('explorer_menu_set', { on }),
 };
 

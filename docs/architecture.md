@@ -19,6 +19,7 @@
 | `paint.rs`, `marks.rs` | Paint list encoder, change highlight |
 | `watch.rs` | Live updates |
 | `config.rs`, `paths.rs`, `appearance.rs` | Settings file, installed or portable locations, window frame and zoom |
+| `storage.rs` | Paths, sizes and reset of stored data (Settings, Data) |
 | `snapstore.rs`, `snapcmds.rs`, `compare.rs` | Full snapshots on disk, their commands, compare mode |
 | `timeline.rs`, `headless.rs`, `scheduler.rs`, `toast.rs` | Timeline points and reports, headless runs, Task Scheduler, toast |
 | `dashboard.rs` | The `dashboard` command |
@@ -159,3 +160,5 @@ The environment variable `DISKMAP_PERF` names a file that receives one timing li
 | Portable | otherwise | `<exe dir>\diskmap.toml` | `<exe dir>\data\` |
 
 The installer writes `InstallDir` on every install and update (`windows/hooks.nsh`); the uninstaller deletes it. Folders are compared after canonicalization, ignoring case. The portable exe, a dev build, a 0.1.0 unzip or a copy of the installed exe elsewhere is portable. The installer puts the exe in `%LOCALAPPDATA%\diskmap\` by default, so installed data sits in its `data\` subfolder. `DISKMAP_CONFIG` overrides the config path in both modes; it does not change the data folder. Folders are created on first write.
+
+Settings, Data (`storage.rs`; commands `storage`, `storage_open`, `storage_reset`) lists these locations. Reset deletes only files the app writes (`.dmsn`, `.dmtl`, `.tmp`, `reports.jsonl`, `diskmap.log` and `.1`); resetting the settings first deletes the scheduled task and changes nothing when that fails.

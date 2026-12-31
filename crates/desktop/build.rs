@@ -57,6 +57,9 @@ const COMMANDS: &[&str] = &[
     "compare",
     "explorer_menu_get",
     "explorer_menu_set",
+    "storage",
+    "storage_open",
+    "storage_reset",
 ];
 
 fn main() {

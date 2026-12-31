@@ -89,7 +89,7 @@ pub struct Boot {
 }
 
 /// Names and colours of the classes, followed by the colour of files without a class.
-fn class_infos(classes: &FileClasses) -> Vec<ClassInfo> {
+pub fn class_infos(classes: &FileClasses) -> Vec<ClassInfo> {
     let mut out: Vec<ClassInfo> = classes
         .classes()
         .iter()
@@ -138,8 +138,16 @@ pub async fn set_config(
     let before = g.cfg.clone();
     g.cfg.replace(config);
     g.cfg.save();
+    drop(g);
+    config_changed(&app, &window, &state, &before);
+    Ok(class_infos(&state.lock().classes))
+}
+
+/// Applies the side effects of settings that differ from `before`.
+pub fn config_changed(app: &AppHandle, window: &WebviewWindow, state: &AppState, before: &Config) {
+    let mut g = state.lock();
     if g.cfg.theme != before.theme || g.cfg.ui_scale != before.ui_scale {
-        appearance::apply(&window, &g.cfg);
+        appearance::apply(window, &g.cfg);
     }
     if g.cfg.classes != before.classes {
         let classes = g.cfg.file_classes();
@@ -149,12 +157,10 @@ pub async fn set_config(
         g.classes = classes;
     }
     let watch_changed = g.cfg.watch != before.watch;
-    let infos = class_infos(&g.classes);
     drop(g);
     if watch_changed {
-        watch::sync(&app, &state);
+        watch::sync(app, state);
     }
-    Ok(infos)
 }
 
 /// Current status snapshot of a tab.

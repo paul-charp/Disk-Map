@@ -30,6 +30,25 @@ pub struct Headless {
     pub no_toast: bool,
 }
 
+/// What `--task` does to the scheduled task; used by the installer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TaskAction {
+    /// Delete it.
+    Remove,
+    /// Register it again when the settings have it on and it is missing.
+    Restore,
+}
+
+impl TaskAction {
+    fn parse(s: &str) -> Option<Self> {
+        match s {
+            "remove" => Some(TaskAction::Remove),
+            "restore" => Some(TaskAction::Restore),
+            _ => None,
+        }
+    }
+}
+
 /// Parsed command line.
 #[derive(Default, Debug, PartialEq)]
 pub struct Args {
@@ -37,6 +56,8 @@ pub struct Args {
     pub tabs: Vec<String>,
     pub flags: Flags,
     pub headless: Headless,
+    /// Change the scheduled task and exit; with `--quiet` without asking for administrator rights.
+    pub task: Option<TaskAction>,
     /// Skip the single-instance hand-over to a running window.
     pub new_instance: bool,
     theme: Option<String>,
@@ -73,6 +94,7 @@ impl Args {
                         .map(clean_path),
                 ),
                 "--snapshot" => out.headless.roots.extend(args.next()),
+                "--task" => out.task = args.next().and_then(|v| TaskAction::parse(&v)),
                 "--quiet" => out.headless.quiet = true,
                 "--no-toast" => out.headless.no_toast = true,
                 "--side" => out.flags.side = true,
@@ -163,6 +185,18 @@ mod tests {
         assert_eq!(a.headless.roots, [r"C:\", r"D:\x"]);
         assert!(a.headless.quiet && a.headless.no_toast);
         assert!(a.tabs.is_empty());
+    }
+
+    #[test]
+    fn task_switch() {
+        let a = parse(&["--task", "remove", "--quiet"]);
+        assert_eq!(a.task, Some(TaskAction::Remove));
+        assert!(a.headless.quiet && a.tabs.is_empty());
+        assert_eq!(
+            parse(&["--task", "restore"]).task,
+            Some(TaskAction::Restore)
+        );
+        assert_eq!(parse(&["--task", "x"]).task, None);
     }
 
     #[test]

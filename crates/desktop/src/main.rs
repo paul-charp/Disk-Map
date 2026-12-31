@@ -24,6 +24,7 @@ mod shell;
 mod snapcmds;
 mod snapstore;
 mod state;
+mod storage;
 mod timeline;
 mod toast;
 mod update;
@@ -71,6 +72,9 @@ fn main() {
     let mut cfg = Config::load();
     let args = Args::from_env();
     args.apply(&mut cfg);
+    if let Some(action) = args.task {
+        std::process::exit(headless::task(action, &cfg, args.headless.quiet));
+    }
     if !args.headless.roots.is_empty() {
         std::process::exit(headless::run(&args.headless, &cfg));
     }
@@ -153,6 +157,9 @@ fn main() {
             snapcmds::compare,
             commands::explorer_menu_get,
             commands::explorer_menu_set,
+            storage::storage,
+            storage::storage_open,
+            storage::storage_reset,
         ])
         .run(tauri::generate_context!())
         .expect("failed to run diskmap");

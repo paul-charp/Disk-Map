@@ -38,7 +38,7 @@ Requires Windows 10 or 11 and the WebView2 runtime (part of Windows 11 and curre
 | `diskmap-vX.Y.Z-windows-x64-setup.exe` | Installer, per user, no admin | `%APPDATA%\diskmap\diskmap.toml` | `%LOCALAPPDATA%\diskmap\data\` |
 | `diskmap-vX.Y.Z-windows-x64-portable.exe` | Portable | `diskmap.toml` next to the exe | `data\` next to the exe |
 
-- Installer: installs to `%LOCALAPPDATA%\diskmap` by default (data in its `data` subfolder), adds a Start menu shortcut and, from a checkbox on the last page, a desktop shortcut. It downloads WebView2 only if it is missing. Uninstall from Windows Settings, Apps; settings and data are kept unless "Delete the application data" is ticked.
+- Installer: installs to `%LOCALAPPDATA%\diskmap` by default (data in its `data` subfolder), adds a Start menu shortcut and, from a checkbox on the last page, a desktop shortcut. It downloads WebView2 only if it is missing. Uninstall from Windows Settings, Apps; the scheduled task is removed, settings and data are kept unless "Delete the application data" is ticked.
 - Portable: put the exe in any folder and run it; settings and data stay in that folder. Any copy of the exe the installer did not put in place runs portable.
 - `DISKMAP_CONFIG` overrides the settings path in both modes.
 - Updates: installed builds check at startup (Settings, About, Auto check) and show an `Update x.y.z` chip in the status bar; Install downloads the signed installer, runs it in passive mode and restarts. Portable builds only check and link to the release page. See [docs/distribution.md](docs/distribution.md).
@@ -141,7 +141,7 @@ Work happens on `develop` and `feature/*` branches; `main` holds releases. See [
 
 ## Privacy
 
-Scan data stays on your computer; there is no telemetry. See [PRIVACY.md](PRIVACY.md).
+Scan data stays on your computer; there is no telemetry. Settings, Data shows where it is stored, opens it and deletes it. See [PRIVACY.md](PRIVACY.md).
 
 ## Licence
 
