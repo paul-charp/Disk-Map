@@ -1,11 +1,11 @@
 //! Headless snapshot run: scan each root, write a timeline point, report and exit without a window.
 
-use crate::args::Headless;
+use crate::args::{Headless, TaskAction};
 use crate::config::Config;
 use crate::scan::Scan;
 use crate::state::log_done;
 use crate::timeline::{self, ReportLine};
-use crate::{fmt, log, toast};
+use crate::{fmt, log, scheduler, toast};
 use diskmap_core::report;
 use diskmap_core::retention::unix_from_filetime;
 use std::path::Path;
@@ -35,6 +35,18 @@ pub fn run(opts: &Headless, cfg: &Config) -> i32 {
         toast::show(&title, &body);
     }
     i32::from(failed > 0)
+}
+
+/// Changes the scheduled task for the installer; returns the process exit code.
+pub fn task(action: TaskAction, cfg: &Config, quiet: bool) -> i32 {
+    let result = match action {
+        TaskAction::Remove => scheduler::remove(&cfg.schedule, quiet),
+        TaskAction::Restore => scheduler::restore(&cfg.schedule, quiet),
+    };
+    if let Err(e) = &result {
+        log::warn("schedule", e.clone());
+    }
+    i32::from(result.is_err())
 }
 
 fn scan(root: &str, cfg: &Config) -> Result<Scan, String> {

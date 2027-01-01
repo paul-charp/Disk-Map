@@ -162,6 +162,7 @@ svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColo
 .slot.warn, .slot.warn svg { color: var(--warn); border-color: var(--warn); }
 .btn { height: 28px; padding: 0 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--field); }
 .btn:hover { background: var(--hover); }
+.btn.danger { color: var(--error); }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .btn.primary:hover { filter: brightness(1.1); }
 #start-err { color: var(--warn); min-height: 16px; margin-top: 4px; }
@@ -342,6 +343,9 @@ svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColo
 .sgroup { padding: 8px 0 4px; border-bottom: 1px solid var(--border); }
 .sghead { display: flex; align-items: center; gap: 8px; min-height: 30px; }
 .sgroot { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; user-select: text; }
+.store .btn { height: 24px; }
+.store .apath { flex: 1; }
+.store .ib { flex: none; }
 .snap { display: flex; align-items: center; gap: 4px; min-height: 28px; padding-left: 12px; border-radius: 4px; }
 .snap:hover { background: var(--hover); }
 .snap .sdate { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

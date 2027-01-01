@@ -196,6 +196,16 @@ app.patchConfig = async (patch) => {
   }
 };
 
+/** Takes over settings the backend already stored, as after a reset. */
+app.adoptConfig = async (config, classes) => {
+  const prev = app.cfg;
+  app.cfg = config;
+  applyLocal(prev);
+  await classesChanged(classes);
+  app.map.syncSize();
+  app.map.refresh();
+};
+
 async function classesChanged(classes) {
   app.classes = classes;
   app.classVer++;

@@ -58,7 +58,7 @@ fn schtasks_over(args: &[String], elevated: bool, old_elevated: bool) -> Result<
     })
 }
 
-fn create(schedule: &Schedule, old_elevated: bool) -> Result<(), String> {
+fn create(schedule: &Schedule, old_elevated: bool, quiet: bool) -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let plan = schedule.plan(&exe.to_string_lossy())?;
     let xml = paths::ensure_data_dir()
@@ -66,7 +66,7 @@ fn create(schedule: &Schedule, old_elevated: bool) -> Result<(), String> {
         .join(XML_FILE);
     std::fs::write(&xml, utf16_bom(&task_xml(&plan))).map_err(|e| e.to_string())?;
     let args = create_args(&xml.to_string_lossy());
-    let result = schtasks_over(&args, plan.elevated, old_elevated);
+    let result = schtasks_over(&args, plan.elevated && !quiet, old_elevated);
     let _ = std::fs::remove_file(&xml);
     result
 }
@@ -76,10 +76,27 @@ fn create(schedule: &Schedule, old_elevated: bool) -> Result<(), String> {
 pub fn apply(old: &Schedule, new: &Schedule) -> Result<(), String> {
     let was_elevated = old.enabled && old.elevated;
     if new.enabled {
-        create(new, was_elevated)
+        create(new, was_elevated, false)
     } else if exists() {
         schtasks_over(&delete_args(), false, was_elevated)
     } else {
         Ok(())
     }
+}
+
+/// Deletes the task of `schedule`, if this app registered one. `quiet` never asks for administrator rights.
+pub fn remove(schedule: &Schedule, quiet: bool) -> Result<(), String> {
+    if !schedule.enabled || !exists() {
+        return Ok(());
+    }
+    schtasks_over(&delete_args(), false, schedule.elevated && !quiet)
+}
+
+/// Registers the task of `schedule` again when it is missing, as after a reinstall that kept the settings.
+/// `quiet` never asks for administrator rights.
+pub fn restore(schedule: &Schedule, quiet: bool) -> Result<(), String> {
+    if !schedule.enabled || exists() {
+        return Ok(());
+    }
+    create(schedule, false, quiet)
 }

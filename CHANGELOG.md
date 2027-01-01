@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
+- Settings, Data: paths of the settings and data with Copy and Open, size of the snapshots, timeline, reports and log, Delete per kind, Reset for the settings, Reset all.
+- Uninstaller deletes the scheduled task and says what "Delete the application data" removes; the installer restores the task when the kept settings have the schedule on (`--task remove|restore`).
 - Privacy policy (`PRIVACY.md`); winget manifests on schema 1.28.0 with `PrivacyUrl`.
 
 ## 0.4.0

@@ -64,6 +64,9 @@
     "allow-compare",
     "allow-explorer-menu-get",
     "allow-explorer-menu-set",
+    "allow-storage",
+    "allow-storage-open",
+    "allow-storage-reset",
     "core:event:allow-listen",
     "core:event:allow-unlisten"
   ]
